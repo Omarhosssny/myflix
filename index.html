@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyFlix - Netflix Style Streaming</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h1>MyFlix</h1>
+            </div>
+            
+            <div class="nav-menu" id="nav-menu">
+                <a href="#" class="nav-link active" onclick="showPage('home')">Home</a>
+                <a href="#" class="nav-link" onclick="showPage('movies')">Movies</a>
+                <a href="#" class="nav-link" onclick="showPage('series')">Series</a>
+                <a href="#" class="nav-link" onclick="showPage('mylist')">My List</a>
+            </div>
+            
+            <div class="nav-actions">
+                <div class="search-container">
+                    <input type="text" id="search-input" placeholder="Search movies..." class="search-input">
+                    <button class="search-btn" onclick="searchMovies()">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <div class="user-menu">
+                    <button class="user-btn" onclick="toggleUserMenu()">
+                        <i class="fas fa-user"></i>
+                    </button>
+                    <div class="user-dropdown" id="user-dropdown">
+                        <a href="#" onclick="showPage('profile')">Profile</a>
+                        <a href="#" onclick="showPage('login')">Login</a>
+                        <a href="#" onclick="logout()">Logout</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Home Page -->
+        <div class="page active" id="home-page">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-title">The Dark Knight</h1>
+                    <p class="hero-description">
+                        When the menace known as the Joker wreaks havoc and chaos on the people of Gotham, 
+                        Batman must accept one of the greatest psychological and physical tests of his ability to fight injustice.
+                    </p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="playMovie('dark-knight')">
+                            <i class="fas fa-play"></i> Watch Now
+                        </button>
+                        <button class="btn btn-secondary" onclick="showMovieDetails('dark-knight')">
+                            <i class="fas fa-info-circle"></i> More Info
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg" alt="The Dark Knight">
+                </div>
+            </section>
+
+            <!-- Movie Rows -->
+            <section class="movie-rows">
+                <div class="movie-row">
+                    <h2 class="row-title">Trending Now</h2>
+                    <div class="movie-slider" id="trending-movies">
+                        <!-- Movies will be loaded here -->
+                    </div>
+                </div>
+                
+                <div class="movie-row">
+                    <h2 class="row-title">Action Movies</h2>
+                    <div class="movie-slider" id="action-movies">
+                        <!-- Movies will be loaded here -->
+                    </div>
+                </div>
+                
+                <div class="movie-row">
+                    <h2 class="row-title">Comedy Movies</h2>
+                    <div class="movie-slider" id="comedy-movies">
+                        <!-- Movies will be loaded here -->
+                    </div>
+                </div>
+                
+                <div class="movie-row">
+                    <h2 class="row-title">Drama Movies</h2>
+                    <div class="movie-slider" id="drama-movies">
+                        <!-- Movies will be loaded here -->
+                    </div>
+                </div>
+                
+                <div class="movie-row">
+                    <h2 class="row-title">Sci-Fi Movies</h2>
+                    <div class="movie-slider" id="scifi-movies">
+                        <!-- Movies will be loaded here -->
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Login Page -->
+        <div class="page" id="login-page">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <h2>Sign In to MyFlix</h2>
+                    <form id="login-form" onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <input type="email" id="login-email" placeholder="Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="password" id="login-password" placeholder="Password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+                    </form>
+                    <p class="auth-switch">
+                        New to MyFlix? <a href="#" onclick="showPage('signup')">Sign up now</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Signup Page -->
+        <div class="page" id="signup-page">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <h2>Create Account</h2>
+                    <form id="signup-form" onsubmit="handleSignup(event)">
+                        <div class="form-group">
+                            <input type="text" id="signup-name" placeholder="Full Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="signup-email" placeholder="Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="password" id="signup-password" placeholder="Password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Sign Up</button>
+                    </form>
+                    <p class="auth-switch">
+                        Already have an account? <a href="#" onclick="showPage('login')">Sign in</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Movie Details Page -->
+        <div class="page" id="details-page">
+            <div class="movie-details" id="movie-details-content">
+                <!-- Movie details will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Watch Page -->
+        <div class="page" id="watch-page">
+            <div class="video-container">
+                <video id="video-player" controls>
+                    <source src="" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="video-controls">
+                    <button class="btn btn-secondary" onclick="goBack()">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Page -->
+        <div class="page" id="search-page">
+            <div class="search-results">
+                <h2 id="search-title">Search Results</h2>
+                <div class="filters">
+                    <select id="genre-filter" onchange="filterByGenre()">
+                        <option value="">All Genres</option>
+                        <option value="action">Action</option>
+                        <option value="comedy">Comedy</option>
+                        <option value="drama">Drama</option>
+                        <option value="scifi">Sci-Fi</option>
+                    </select>
+                </div>
+                <div class="search-grid" id="search-results">
+                    <!-- Search results will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div class="page" id="profile-page">
+            <div class="profile-container">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="profile-info">
+                        <h2 id="profile-name">John Doe</h2>
+                        <p id="profile-email">john@example.com</p>
+                    </div>
+                </div>
+                <div class="profile-content">
+                    <h3>My Favorite Movies</h3>
+                    <div class="favorites-grid" id="favorites-list">
+                        <!-- Favorite movies will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Movie Hover Card -->
+    <div class="movie-hover-card" id="movie-hover-card">
+        <div class="hover-content">
+            <h3 class="hover-title"></h3>
+            <div class="hover-buttons">
+                <button class="btn btn-small btn-primary" onclick="playMovieFromHover()">
+                    <i class="fas fa-play"></i> Play
+                </button>
+                <button class="btn btn-small btn-secondary" onclick="showDetailsFromHover()">
+                    <i class="fas fa-info-circle"></i> Details
+                </button>
+                <button class="btn btn-small btn-favorite" onclick="toggleFavorite()">
+                    <i class="fas fa-heart"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
